@@ -1,0 +1,17 @@
+<nav class="navbar" *ngIf="authService.isAuthenticated()">
+  <div class="navbar-content">
+    <div class="navbar-brand">Chase Payment System</div>
+    <div class="navbar-links">
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/create-payment">Create Payment</a>
+      <a routerLink="/admin" *ngIf="authService.isAdmin()">Admin Panel</a>
+      <span *ngIf="currentUser$ | async as user">
+        Welcome, {{ user.fullName || user.username }}
+      </span>
+      <button (click)="logout()" class="btn btn-secondary" style="margin-left: 10px;">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+

@@ -1,0 +1,78 @@
+<div class="container" style="max-width: 900px;">
+  <h1 style="margin-bottom: 30px;">Admin Panel</h1>
+
+  <div class="card">
+    <h2 style="margin-bottom: 20px;">Manual Payment Verification</h2>
+    <form (ngSubmit)="onManualVerification()">
+      <div class="form-group">
+        <label>Reference ID</label>
+        <input
+          type="text"
+          [(ngModel)]="referenceId"
+          name="referenceId"
+          required
+          placeholder="CHASE-YYYYMMDD-HHMMSS-XXXXX"
+        />
+      </div>
+      <div class="alert alert-error" *ngIf="error && !selectedFile">
+        {{ error }}
+      </div>
+      <div class="alert alert-success" *ngIf="success && !selectedFile">
+        {{ success }}
+      </div>
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="loading"
+      >
+        {{ loading && !selectedFile ? 'Verifying...' : 'Verify Payment' }}
+      </button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom: 20px;">CSV Bank Statement Upload</h2>
+    <div class="alert alert-info" style="margin-bottom: 20px;">
+      <strong>CSV Format:</strong> Date, Amount, Description, Reference (optional)
+      <br />
+      <strong>Example:</strong> 12/15/2023, 1000.00, Payment CHASE-20231215-143022-12345, TXN123
+    </div>
+    
+    <form (ngSubmit)="onFileUpload()">
+      <div class="form-group">
+        <label>Bank Statement CSV</label>
+        <input
+          type="file"
+          accept=".csv"
+          (change)="onFileSelected($event)"
+          required
+        />
+      </div>
+      <div class="alert alert-error" *ngIf="error && selectedFile">
+        {{ error }}
+      </div>
+      <div class="alert alert-success" *ngIf="success && selectedFile">
+        {{ success }}
+      </div>
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="loading || !selectedFile"
+      >
+        {{ loading && selectedFile ? 'Processing...' : 'Upload & Reconcile' }}
+      </button>
+    </form>
+
+    <div *ngIf="reconciliationResult" style="margin-top: 20px;">
+      <div class="alert alert-success">
+        <strong>Reconciliation Complete!</strong>
+        <ul style="margin-top: 10px; padding-left: 20px;">
+          <li>Total Transactions: {{ reconciliationResult.totalTransactions }}</li>
+          <li>Matched: {{ reconciliationResult.matchedCount }}</li>
+          <li>Unmatched: {{ reconciliationResult.unmatchedCount }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
